@@ -1,0 +1,5 @@
+- title: my life
+  url: https://github.com/whymoonbrid/whymoonbrid.github.io
+  summary: 这个个人博客的源码。文章、搜索与订阅、评论和离线功能集中在同一个静态站点。
+  tags: [Hugo, PaperMod, GitHub Pages]
+  status: 维护中

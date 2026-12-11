@@ -1,0 +1,28 @@
+/* 为博客、技术目录和项目页共用的卡片。 */
+.portfolio-section { margin: 1.75rem 0; }
+.portfolio-section > h2, .home-recent { margin-bottom: .8rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.portfolio-card { overflow: hidden; background: var(--entry); border: 1px solid var(--border); border-radius: var(--radius); }
+.portfolio-card > a { box-shadow: none; display: block; height: 100%; }
+.portfolio-card > a:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.portfolio-image { display: block; width: 100%; height: auto; max-height: 13rem; object-fit: contain; background: #102e30; }
+.portfolio-card-copy { padding: 1rem; }
+.portfolio-card-copy h3 { margin: 0 0 .4rem; font-size: 1.12rem; }
+.portfolio-card-copy p { margin: 0; font-size: .92rem; color: var(--secondary); }
+.portfolio-labels { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .6rem 0 0; }
+.portfolio-labels li { margin: 0; padding: .08rem .5rem; border-radius: 1rem; background: var(--code-bg); font-size: .75rem; }
+.portfolio-labels .portfolio-status { font-weight: 700; }
+.portfolio-all { margin-top: .65rem; font-size: .9rem; }
+.portfolio-all a, .portfolio-directions a { text-decoration: underline; text-underline-offset: .18em; }
+.portfolio-directions p + p { margin-top: .45rem; }
+
+/* Keep headings legible against the illustrated background. */
+.portfolio-section > h2, .home-recent { display: table; padding: .2rem .6rem; border-radius: var(--radius); background: var(--entry); }
+.portfolio-directions, .portfolio-all { border-radius: var(--radius); background: var(--entry); padding: .75rem 1rem; }
+.portfolio-directions > h2 { padding: 0; }
+.typewriter-heading { display: grid; }
+.typewriter-heading > span { grid-area: 1 / 1; }
+.typewriter-reserve { visibility: hidden; }
+.typewriter-visual::after { content: ''; border-inline-end: .06em solid currentColor; margin-inline-start: .05em; }
+
+.portfolio-image-caption { margin: 0; padding: .25rem 1rem; color: var(--secondary); font-size: .76rem; background: var(--code-bg); }

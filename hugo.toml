@@ -34,10 +34,15 @@ enableRobotsTXT = true
     keywords = ["whymoonbrid", "个人博客", "Hugo", "随笔", "资源分享"]
     author = "whymoonbrid"
     ShareButtons = ["weibo", "qq", "copy"]
+    mainSections = ["posts"]
+
+[params.assets]
+    apple_touch_icon = "apple-touch-icon-180.png"
+    safari_pinned_tab = "safari-pinned-tab.svg"
 
 [params.homeInfoParams]
-    Title = "Hi there!"
-    Content = "日常分享用，总之什么都会抛过来一点"
+    Title = "你好，我是 whymoonbrid"
+    Content = "这里写日常随笔，也记录从画图、做板到调试的过程。想看做出来的东西，可以先从精选项目逛起。"
 
 [params.qqGroup]
     link = "https://qm.qq.com/q/Fswr0T0PKw"

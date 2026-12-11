@@ -1,0 +1,10 @@
+{{- with . }}
+<div class="portfolio-grid">
+  {{- range . }}
+    {{- $project := . -}}
+    {{- $image := false -}}
+    {{- with .Params.preview }}{{ $image = $project.Resources.Get . }}{{ end -}}
+    {{- partial "portfolio-card.html" (dict "url" .RelPermalink "title" .Title "summary" .Summary "image" $image "alt" .Params.previewAlt "caption" .Params.previewCaption "tags" .Params.technologies "status" .Params.projectStatus) }}
+  {{- end }}
+</div>
+{{- end }}

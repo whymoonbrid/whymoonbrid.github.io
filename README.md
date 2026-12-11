@@ -1,11 +1,8 @@
 # whymoonbrid.github.io
 
-个人站点，基于 [Hugo](https://gohugo.io/)（extended）+ [PaperMod](https://github.com/adityatelange/hugo-PaperMod)，通过 GitHub Actions 部署到 GitHub Pages。
+个人博客和技术作品集：[线上站点](https://whymoonbrid.github.io/)。Hugo extended 0.168.0 + PaperMod，通过 GitHub Actions 部署到 GitHub Pages。
 
-- 线上地址：<https://whymoonbrid.github.io/>
-- 默认分支：`main`（推送到 `main` 即自动构建部署）
-
-## 本地开发
+## 本地运行与验证
 
 ```bash
 git clone --recurse-submodules https://github.com/whymoonbrid/whymoonbrid.github.io.git
@@ -13,81 +10,18 @@ cd whymoonbrid.github.io
 hugo server -D
 ```
 
-> 主题以 git submodule 形式引入，克隆时务必带 `--recurse-submodules`，否则构建会失败。
+PR 只构建和验证，合入 `main` 才部署。主题以子模块固定在 PaperMod 的 `969bebd`；升级主题时对照上游检查 `layouts/_partials/` 的覆盖。完整的产物检查命令见 [scripts/README.md](scripts/README.md)。
 
-## 主题版本
+## 发布内容
 
-`themes/PaperMod` 固定在上游提交 `969bebd`（2026-10-18）。
+- **博客**：在 `content/posts/` 加 Markdown，也可以继续用 Pages CMS（`.pages.yml`）。长文写一句 `summary`，文章页 SEO 文案可另写 `description`。
+- **技术作品**：在 `content/tech/<slug>/index.md` 新建作品，填写 `title`、`date`、`summary` 和可选的 `weight`、`technologies`、`projectStatus`。设置 `featured: true` 后，按权重进入首页精选（最多三篇）。可配 `preview`、`previewAlt` 和 `previewCaption`，预览放到同一个页面目录；示例见 [稳压板作品页](content/tech/simple-ldo/index.md)。工程源码、版本及实测记录仍放在 [练习仓库](https://github.com/whymoonbrid/whymoonbrid.embedded-practice)。
+- **站点项目**：在 [site_projects.yaml](data/site_projects.yaml) 修改卡片，历史技术项目链接继续用 `/tech/`。友链仍维护在 [friends.md](content/friends.md)。
+- **图片**：公用图片放 `static/photos/`，页面专用图片可放相邻页面资源目录。`cover.image` 可同时定义正文、列表和主题分享图；`images` 只影响列表和分享。未显式配置时，文章回退到正文第一张图；可处理的列表封面生成多个 WebP 尺寸，自动分享图裁成 1200×630，其他页面回退到头像。
+- **下载**：PDF 在 `static/docs/`，音频在 `static/music/`。两者按需获取，不进 SW 缓存。
 
-子模块记录的是精确 commit，不会被动跟随上游更新。升级需要显式执行：
+## 前端与离线
 
-```bash
-git submodule update --remote themes/PaperMod
-git add themes/PaperMod && git commit -m "chore: bump PaperMod"
-```
-
-升级后请本地 `hugo server` 检查自定义样式（`assets/css/extended/custom.css`、`layouts/partials/extend_footer.html`、`layouts/partials/share_icons.html`、`layouts/_partials/home_info.html`、`layouts/_partials/header.html`、`layouts/_partials/cover.html`）是否仍然生效。`home_info.html`、`header.html`、`cover.html` 是主题同名模板的完整覆盖，主题更新后需要对比上游同步改动。
-
-## 目录速览
-
-| 路径 | 作用 |
-|------|------|
-| `hugo.toml` | 站点配置：菜单、SEO、Giscus 评论 |
-| `content/` | 页面与文章（`posts/` 为博客） |
-| `assets/css/extended/custom.css` | 全站自定义样式 |
-| `layouts/partials/extend_footer.html` | 时钟、访问量、打字机、进度条、灯箱与播放器按需加载、评论、搜索快捷键 |
-| `layouts/partials/extend_head.html` | 文章分享图（正文首图裁 1200×630）、apple-touch-icon、PWA manifest、SW 注册 |
-| `layouts/_partials/home_info.html` | 首页介绍卡片覆盖，含 QQ 群入口（配置在 `[params.qqGroup]`） |
-| `layouts/_partials/header.html` | 导航栏覆盖，把归档/分类/标签收进「更多」下拉（菜单 `parent = "more"`） |
-| `layouts/_partials/cover.html` | 封面模板覆盖：未设置 `cover.image` 时，列表缩略图自动取正文首图 |
-| `layouts/partials/share_icons.html` | 微博 / QQ / 复制链接分享按钮 |
-| `static/vendor/` | 自托管的前端依赖（APlayer、Fancybox） |
-| `static/manifest.json`、`static/sw.js` | PWA 清单与 Service Worker |
-| `content/friends.md`、`content/projects.md` | 友链页与项目页，卡片直接写在 markdown 里 |
-| `.pages.yml` | Pages CMS 配置，可在浏览器/手机上写文章 |
-
-## 评论
-
-评论使用 **Giscus**，配置在 `hugo.toml` 的 `[params.giscus]`，仓库与分类 ID 需与 GitHub 仓库的 Discussions 设置一致。文章页会自动插入评论区，留言板使用 `#guestbook-giscus` 容器；主题会跟随站点明暗模式切换。
-
-## 友链与项目
-
-两个页面都是普通 markdown 加内联 HTML 卡片，新增条目直接复制文件里的卡片结构即可。友链申请入口指向留言板和邮箱，不需要额外的数据文件。
-
-## 搜索
-
-搜索页支持 `/` 聚焦搜索框、`Esc` 清空，快捷键脚本在 `extend_footer.html` 第 7 节。
-
-## 背景音乐
-
-播放器状态（曲目、进度、音量、是否在播）存在 `localStorage` 的 `my-aplayer-state` 键里。为避免每页首屏加载 70KB 播放器，右下角先显示圆形「♪」入口，点击后才注入 APlayer；若上次正在播放，入口旁会先出现「▶ 继续播放」，点击后加载并续播。
-
-- 属站点内跨页续播，不是全局悬浮播放：音频文件保存在 `/music/`，不经过 Service Worker 缓存。
-- 曲目列表在 `extend_footer.html` 第 6 节，改歌单直接改那里的 `audio` 数组。
-- 灯箱同理：鼠标悬停或首次点击图片时才加载 Fancybox。
-
-## PWA
-
-`static/manifest.json` 提供安装信息，`static/sw.js` 负责离线缓存：导航请求走网络优先，静态资源走缓存优先。安装弹窗的截图是 `static/screenshot-wide.jpg`（1280×720）和 `static/screenshot-narrow.jpg`（720×1280），改版后重新截一张替换即可。
-
-**改完静态资源后请把 `sw.js` 里的 `CACHE` 版本号加一**（当前为 `whymoonbrid-v7`），否则老访客会一直拿到旧缓存。
-
-## 分享图
-
-文章页会自动取正文里的第一张图，裁成 1200×630 后写入 `og:image`；没有图片的文章和其他页面回退到 `/photos/avatar.jpg`。列表页的缩略图也取同一张图（文章没设置 `cover.image` 时自动补上），统一裁成横幅展示。为此 `hugo.toml` 的 `[module]` 把 `static/photos` 同时挂载到 `assets/photos`，让静态目录里的图片也能进入 Hugo 图像处理管线。
-
-想手动指定：写 `cover.image` 会同时作为列表封面、正文封面和分享图（使用原图）；写 `images = ["/photos/xxx.png"]` 则列表缩略图和分享图都用它，同样不裁剪。
-
-## 资源约定
-
-- 图片放 `static/photos/`，优先使用 WebP；页面里用绝对路径 `/photos/xxx.webp` 引用。
-- 文档放 `static/docs/`，音频放 `static/music/`。
-- `static/music/` 中的音频为完整曲目，请确认拥有公开托管授权。
-
-## 部署
-
-推送到 `main` 后，`.github/workflows/hugo.yaml` 会安装 Hugo 0.168.0、构建并发布到 Pages。构建命令：
-
-```bash
-hugo --gc --minify --baseURL "https://whymoonbrid.github.io/"
-```
+- 页脚模板只负责结构和配置，自定义 JS 分模块放在 `assets/js/site/`，由 Hugo 压缩、生成指纹及 SRI。APlayer 曲目由 [aplayer.js](assets/js/site/aplayer.js) 管理。音乐库仍在点按后加载，灯箱在悬停或首次点击时加载。搜索页支持 `/` 与 `Esc`；Giscus 滚动到评论区附近才加载，明暗跟随站点主题。
+- 安装清单见 [manifest.json](static/manifest.json)。[Service Worker](static/sw.js) 只在生产构建注册：导航和无指纹静态资源走网络优先，指纹化 JS/CSS 走缓存优先，导航断网时优先读对应缓存，否则显示 [离线页](static/offline/index.html)。常规内容和图片更新不需要手动改缓存版本；缓存分桶或策略变更才调整 worker 的 `VERSION`。
+- 本地验证离线功能要用生产构建并由 localhost 提供静态文件；源码热更新的 `hugo server -D` 默认不注册 worker。测试安装提示时也检查 manifest 的两张截图是否仍与当前首页一致。

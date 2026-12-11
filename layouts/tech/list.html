@@ -1,0 +1,13 @@
+{{- define "main" }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+<div class="post-content md-content">{{ .Content }}</div>
+<section class="portfolio-section" aria-labelledby="tech-works">
+  <h2 id="tech-works">已整理的作品</h2>
+  {{- partial "portfolio-grid.html" .RegularPages.ByWeight }}
+</section>
+<section class="portfolio-section portfolio-directions" aria-labelledby="tech-directions">
+  <h2 id="tech-directions">练习方向</h2>
+  <p><strong>进行中：</strong><a href="https://github.com/whymoonbrid/whymoonbrid.embedded-practice/tree/main/solidworks">机械成图</a>（主线）、<a href="https://github.com/whymoonbrid/whymoonbrid.embedded-practice/tree/main/c">C</a>、<a href="https://github.com/whymoonbrid/whymoonbrid.embedded-practice/tree/main/stm32">STM32</a>。</p>
+  <p><strong>暂缓：</strong>Python、PLC、机器视觉、数据分析。</p>
+</section>
+{{- end }}

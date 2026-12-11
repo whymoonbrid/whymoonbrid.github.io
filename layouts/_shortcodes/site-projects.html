@@ -1,0 +1,5 @@
+<div class="portfolio-grid">
+  {{- range hugo.Data.site_projects }}
+    {{- partial "portfolio-card.html" . }}
+  {{- end }}
+</div>

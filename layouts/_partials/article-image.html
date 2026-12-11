@@ -1,0 +1,26 @@
+{{- $page := . -}}
+{{- $src := .Params.cover.image | default "" -}}
+{{- if not $src }}{{ with .Params.images }}{{ $src = index . 0 }}{{ end }}{{ end -}}
+{{- if not $src }}
+  {{- with findRESubmatch `<img[^>]+[[:space:]]src="([^"]+)"` .Content 1 }}
+    {{- $src = index (index . 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $url := $src -}}
+{{- $resource := false -}}
+{{- if and $src (not (findRE `^(?i:[a-z][a-z0-9+.-]*:|//)` $src)) }}
+  {{- if not (strings.HasPrefix $src "/") }}
+    {{- with $page.Resources.Get $src }}{{ $resource = . }}{{ end -}}
+  {{- end -}}
+  {{- if not $resource }}
+    {{- with resources.Get (strings.TrimPrefix "/" $src) }}{{ $resource = . }}{{ end -}}
+  {{- end -}}
+  {{- with $resource }}
+    {{- $url = .Permalink -}}
+  {{- else -}}
+    {{- $url = cond (strings.HasPrefix $src "/") ($src | absURL) (path.Join $page.RelPermalink $src | absURL) -}}
+  {{- end -}}
+{{- end -}}
+{{- $raster := false -}}
+{{- with $resource }}{{ $raster = and (in (slice "jpeg" "png" "tiff" "bmp" "webp") .MediaType.SubType) (gt .Width 0) (gt .Height 0) }}{{ end -}}
+{{- return (dict "url" $url "resource" $resource "raster" $raster) -}}

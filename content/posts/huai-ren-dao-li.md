@@ -2,6 +2,7 @@
 title: "怀人道李"
 date: 2026-11-06T00:00:00+08:00
 draft: false
+summary: "九章杂言诗。借广陵散、山阳笛与向秀的旧游，写音声停歇以后尚未结束的人生。"
 cover:
   image: "/photos/huai-ren-dao-li-cover.jpg"
   alt: "怀人道李"

@@ -1,46 +1,26 @@
-{{- /* 站点默认分享图：优先用文章正文首图，没有图时回退到头像 */ -}}
+{{- /* Explicit cover and images metadata is emitted by PaperMod. */ -}}
 {{- if not (or .Params.cover.image .Params.images) }}
-{{- $ogImage := "" }}
-{{- $ogWidth := 0 }}
-{{- $ogHeight := 0 }}
-{{- if eq .Section "posts" }}
-  {{- $imgTags := findRE `<img[^>]+src="[^"]+"` .Content 1 }}
-  {{- with $imgTags }}
-    {{- $src := replaceRE `(?s)^.*?src="([^"]+)".*$` "$1" (index $imgTags 0) }}
-    {{- $res := false }}
-    {{- with $.Resources.GetMatch $src }}{{ $res = . }}{{ end }}
-    {{- if not $res }}
-      {{- with resources.Get (strings.TrimPrefix "/" $src) }}{{ $res = . }}{{ end }}
-    {{- end }}
-    {{- if $res }}
-      {{- $og := $res.Fill "1200x630 Center" }}
-      {{- $ogImage = $og.Permalink }}
-      {{- $ogWidth = $og.Width }}
-      {{- $ogHeight = $og.Height }}
-    {{- else if or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://") }}
-      {{- $ogImage = $src }}
-    {{- else if strings.HasPrefix $src "/" }}
-      {{- $ogImage = $src | absURL }}
-    {{- else }}
-      {{- $ogImage = path.Join $.RelPermalink $src | absURL }}
+  {{- $url := "/photos/avatar.jpg" | absURL }}
+  {{- $width := 639 }}
+  {{- $height := 640 }}
+  {{- if eq .Section "posts" }}
+    {{- $image := partial "article-image.html" . }}
+    {{- if $image.raster }}
+      {{- $og := $image.resource.Fill "1200x630 Center" }}
+      {{- $url = $og.Permalink }}
+      {{- $width = $og.Width }}
+      {{- $height = $og.Height }}
+    {{- else if $image.url }}
+      {{- $url = $image.url }}
+      {{- $width = 0 }}
+      {{- $height = 0 }}
     {{- end }}
   {{- end }}
+<meta property="og:image" content="{{ $url }}">
+  {{- with $width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+  {{- with $height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+<meta name="twitter:image" content="{{ $url }}">
 {{- end }}
-{{- if not $ogImage }}
-  {{- $ogImage = "/photos/avatar.jpg" | absURL }}
-  {{- $ogWidth = 639 }}
-  {{- $ogHeight = 640 }}
-{{- end }}
-<meta property="og:image" content="{{ $ogImage }}">
-{{- with $ogWidth }}
-<meta property="og:image:width" content="{{ . }}">
-{{- end }}
-{{- with $ogHeight }}
-<meta property="og:image:height" content="{{ . }}">
-{{- end }}
-<meta name="twitter:image" content="{{ $ogImage }}">
-{{- end }}
-<link rel="apple-touch-icon" href="{{ "/apple-touch-icon-180.png" | absURL }}">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1a2e" media="(prefers-color-scheme: dark)">
@@ -48,7 +28,9 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.register('/sw.js').catch(function (error) {
+      console.warn('Service worker registration failed', error);
+    });
   });
 }
 </script>

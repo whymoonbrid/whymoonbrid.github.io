@@ -2,6 +2,7 @@
 title: "人文社科所驶离的浪漫时代"
 date: 2026-10-24
 draft: false
+summary: "从自己的自学经历出发，聊聊 AI 时代的人文社科，以及“浪漫时代”究竟远去了什么。"
 tags: ["随笔", "AI", "人文"]
 description: "随便聊聊，图一乐。"
 images: ["/photos/rabbit-cover.webp"]

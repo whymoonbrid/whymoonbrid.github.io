@@ -1,0 +1,19 @@
+{{- $item := . -}}
+<article class="portfolio-card">
+  <a href="{{ $item.url }}">
+    {{- with $item.image }}
+    <img class="portfolio-image" src="{{ .RelPermalink }}" alt="{{ $item.alt }}" width="640" height="280" loading="lazy">
+    {{- with $item.caption }}<p class="portfolio-image-caption">{{ . }}</p>{{ end }}
+    {{- end }}
+    <div class="portfolio-card-copy">
+      <h3>{{ $item.title }}</h3>
+      {{- with $item.summary }}<p>{{ . | plainify }}</p>{{ end }}
+      {{- if or $item.status $item.tags }}
+      <ul class="portfolio-labels" aria-label="项目状态和技术栈">
+        {{- with $item.status }}<li class="portfolio-status">{{ . }}</li>{{ end }}
+        {{- range $item.tags }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+  </a>
+</article>

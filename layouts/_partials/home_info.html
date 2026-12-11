@@ -24,3 +24,14 @@
     </footer>
 </article>
 {{- end -}}
+{{- with site.GetPage "/tech" }}
+  {{- $featured := first 3 (where .RegularPages.ByWeight "Params.featured" true) }}
+  {{- with $featured }}
+  <section class="portfolio-section" aria-labelledby="home-featured">
+    <h2 id="home-featured">精选项目</h2>
+    {{- partial "portfolio-grid.html" . }}
+    {{- with site.GetPage "/tech" }}<p class="portfolio-all"><a href="{{ .RelPermalink }}">查看全部技术作品 →</a></p>{{ end }}
+  </section>
+  {{- end }}
+{{- end }}
+<h2 class="home-recent">最近文章</h2>

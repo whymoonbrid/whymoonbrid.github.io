@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" role="img" aria-labelledby="title">
+  <title id="title">3.3 V 稳压板信号流程示意，不是实物或原理图</title>
+  <rect x="0" y="0" width="640" height="280" rx="22" fill="#102e30"/>
+  <g fill="none" stroke="#89d7c4" stroke-width="2">
+    <rect x="28" y="82" width="166" height="94" rx="12"/><rect x="237" y="82" width="166" height="94" rx="12"/><rect x="446" y="82" width="166" height="94" rx="12"/>
+    <path d="M194 129h39l-9-8m9 8-9 8m179-8h39l-9-8m9 8-9 8"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" fill="#e3fbf4">
+    <g font-size="22" font-weight="700"><text x="111" y="124">USB Type-C</text><text x="320" y="124">TLV75533</text><text x="529" y="124">3.3 V</text></g>
+    <g font-size="16" fill="#a4dbcf"><text x="111" y="151">5 V 输入</text><text x="320" y="151">固定输出 LDO</text><text x="529" y="151">排针输出</text><text x="320" y="231">设计示意 · 非实物照片</text></g>
+  </g>
+</svg>

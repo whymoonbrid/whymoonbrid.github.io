@@ -2,6 +2,7 @@
 title: "哲学 × 拓扑几何学：交叉研究综述"
 date: 2026-11-04
 draft: false
+summary: "梳理哲学与拓扑几何学的几条交叉脉络：从黑格尔和 Lawvere 到同伦类型论与拉康，区分数学形式化和图式类比。"
 tags: ["哲学", "拓扑学", "范畴论", "拉康", "综述"]
 description: "从黑格尔的辩证逻辑到拉康的博罗梅奥结：八条传统如何在一个交叉点上接在一起，以及这条线上的严格与不严格分别在哪里。"
 images: ["/photos/topology-philosophy-cover.png"]

@@ -287,12 +287,10 @@ html.dark .aplayer .aplayer-pic, html[data-theme="dark"] .aplayer .aplayer-pic {
 @media screen and (max-width: 768px) {
     /* 隐藏常驻时钟 */
     #my-clock { display: none !important; }
-    /* 隐藏悬浮播放器 */
-    #my-aplayer-box { display: none !important; }
-    /* 访问量居中并缩小 */
+    /* 访问量回归页脚正常流，避免遮挡正文与作品。 */
     #busuanzi_container_site_pv {
-        left: 50% !important; transform: translateX(-50%) !important;
-        bottom: 15px !important; font-size: 11px !important; opacity: 0.6 !important;
+        display: table; position: static !important; margin: 0 auto 1.25rem;
+        transform: none !important; font-size: 11px !important;
     }
     
     /* 缩小文章卡片和导航栏的内边距，让屏幕显示更多内容 */
