@@ -42,7 +42,7 @@ enableRobotsTXT = true
 
 [params.homeInfoParams]
     Title = "你好，我是 whymoonbrid"
-    Content = "这里写日常随笔，也记录从画图、做板到调试的过程。想看做出来的东西，可以先从精选项目逛起。"
+    Content = "这里写日常随笔，记下生活见闻，也分享读到的东西。"
 
 [params.qqGroup]
     link = "https://qm.qq.com/q/Fswr0T0PKw"

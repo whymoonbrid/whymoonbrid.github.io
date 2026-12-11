@@ -202,7 +202,7 @@ class Site:
 
     def smoke(self):
         route_links = {
-            "index.html": ["/about/", "/posts/", "/guestbook/", "/tech/", "/search/", "/tech/simple-ldo/"],
+            "index.html": ["/about/", "/posts/", "/guestbook/", "/tech/", "/search/"],
             "tech/index.html": ["/tech/simple-ldo/"],
             "offline/index.html": ["/"],
         }
@@ -224,11 +224,13 @@ class Site:
                             actual.add(target[0])
                     except ValueError:
                         continue  # the audit has already reported this URL
+                if name == "index.html" and any(p.startswith("tech/") and p != "tech/index.html" for p in actual):
+                    self.issues.add("smoke: project details belong on the technical index, not the homepage")
                 for link in links:
                     if link.lstrip("/") + "index.html" not in actual:
                         self.issues.add(f"smoke: {name} must link to {link}")
         for page, ids in {
-            "index.html": {"home-featured", "music-launcher", "theme-toggle"},
+            "index.html": {"home-recent", "music-launcher", "theme-toggle"},
             "search/index.html": {"searchInput", "searchResults"},
         }.items():
             if doc := self.docs.get(page):

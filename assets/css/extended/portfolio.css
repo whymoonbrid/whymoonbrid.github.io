@@ -12,13 +12,12 @@
 .portfolio-labels { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .6rem 0 0; }
 .portfolio-labels li { margin: 0; padding: .08rem .5rem; border-radius: 1rem; background: var(--code-bg); font-size: .75rem; }
 .portfolio-labels .portfolio-status { font-weight: 700; }
-.portfolio-all { margin-top: .65rem; font-size: .9rem; }
-.portfolio-all a, .portfolio-directions a { text-decoration: underline; text-underline-offset: .18em; }
+.portfolio-directions a { text-decoration: underline; text-underline-offset: .18em; }
 .portfolio-directions p + p { margin-top: .45rem; }
 
 /* Keep headings legible against the illustrated background. */
 .portfolio-section > h2, .home-recent { display: table; padding: .2rem .6rem; border-radius: var(--radius); background: var(--entry); }
-.portfolio-directions, .portfolio-all { border-radius: var(--radius); background: var(--entry); padding: .75rem 1rem; }
+.portfolio-directions { border-radius: var(--radius); background: var(--entry); padding: .75rem 1rem; }
 .portfolio-directions > h2 { padding: 0; }
 .typewriter-heading { display: grid; }
 .typewriter-heading > span { grid-area: 1 / 1; }

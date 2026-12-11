@@ -15,7 +15,7 @@ PR 只构建和验证，合入 `main` 才部署。主题以子模块固定在 Pa
 ## 发布内容
 
 - **博客**：在 `content/posts/` 加 Markdown，也可以继续用 Pages CMS（`.pages.yml`）。长文写一句 `summary`，文章页 SEO 文案可另写 `description`。
-- **技术作品**：在 `content/tech/<slug>/index.md` 新建作品，填写 `title`、`date`、`summary` 和可选的 `weight`、`technologies`、`projectStatus`。设置 `featured: true` 后，按权重进入首页精选（最多三篇）。可配 `preview`、`previewAlt` 和 `previewCaption`，预览放到同一个页面目录；示例见 [稳压板作品页](content/tech/simple-ldo/index.md)。工程源码、版本及实测记录仍放在 [练习仓库](https://github.com/whymoonbrid/whymoonbrid.embedded-practice)。
+- **技术作品**：在 `content/tech/<slug>/index.md` 新建作品，填写 `title`、`date`、`summary` 和可选的 `weight`、`technologies`、`projectStatus`。作品只在 `/tech/` 展示，首页只列博客文章。可配 `preview`、`previewAlt` 和 `previewCaption`，预览放到同一个页面目录；示例见 [稳压板作品页](content/tech/simple-ldo/index.md)。工程源码、版本及实测记录仍放在 [练习仓库](https://github.com/whymoonbrid/whymoonbrid.embedded-practice)。
 - **站点项目**：在 [site_projects.yaml](data/site_projects.yaml) 修改卡片，历史技术项目链接继续用 `/tech/`。友链仍维护在 [friends.md](content/friends.md)。
 - **图片**：公用图片放 `static/photos/`，页面专用图片可放相邻页面资源目录。`cover.image` 可同时定义正文、列表和主题分享图；`images` 只影响列表和分享。未显式配置时，文章回退到正文第一张图；可处理的列表封面生成多个 WebP 尺寸，自动分享图裁成 1200×630，其他页面回退到头像。
 - **下载**：PDF 在 `static/docs/`，音频在 `static/music/`。两者按需获取，不进 SW 缓存。

@@ -2,7 +2,6 @@
 title: "极简 3.3 V 稳压板"
 date: 2026-10-31T12:00:00+08:00
 summary: "一块用 TLV75533 把 USB Type-C 的 5 V 转成 3.3 V 的双层练习板。早期版已打样，当前版等待上电复测。"
-featured: true
 weight: 10
 technologies: ["KiCad", "PCB", "LDO"]
 projectStatus: "早期版已打样"
